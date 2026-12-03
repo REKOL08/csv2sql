@@ -141,6 +141,8 @@ def inferir_columna(nombre: str, original: str, valores: list[str], separador_de
         if all(_cabe(tipo, v, separador_decimal) for v in presentes):
             col.tipo = tipo
             break
+    if col.tipo == "boolean":
+        col.unica = False  # con dos valores posibles, "única" solo es una casualidad de la muestra
     if col.tipo == "decimal":
         partes = [str(a_decimal(v, separador_decimal)).lstrip("-").split(".") for v in presentes]
         col.escala = max((len(p[1]) if len(p) > 1 else 0) for p in partes)

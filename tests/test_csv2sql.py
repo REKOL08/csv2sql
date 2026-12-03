@@ -56,6 +56,10 @@ def test_nulos_y_unicidad():
     assert inferir_columna("x", "x", ["", ""]).nullable
 
 
+def test_booleana_nunca_es_unica():
+    assert not inferir_columna("activo", "activo", ["si", "no"]).unica
+
+
 def test_identificadores():
     assert identificador("Código DANE") == "codigo_dane"
     assert identificador("fechaRegistro") == "fecha_registro"
